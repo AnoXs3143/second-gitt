@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="나를 소개하는 고등학생 개인 홈페이지">
+<title>My Page — 나의 이야기</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #ffffff;
+  --text: #171717;
+  --muted: #888888;
+  --soft: #f5f5f7;
+  --line: #ededed;
+  --blue: #dfeaff;
+  --purple: #eae4ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(0,0,0,.05);
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: auto;
+  padding: 17px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 27px;
+  font-size: 12px;
+  color: #777;
+}
+
+.nav-links a:hover { color: #111; }
+
+section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 120px 24px;
+}
+
+.hero {
+  min-height: 850px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 150px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #999;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: clamp(42px, 7vw, 82px);
+  line-height: 1.23;
+  letter-spacing: -5px;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+.gradient {
+  background: linear-gradient(100deg,#8a9bda,#b49bd9,#91b5dc);
+  color: transparent;
+  background-clip: text;
+}
+
+.hero-desc {
+  font-size: 17px;
+  color: #777;
+  max-width: 500px;
+  line-height: 2;
+}
+
+.hero-art {
+  margin-top: 65px;
+  height: 260px;
+  border-radius: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 75% 30%,#d9e7ff 0,transparent 35%),
+    radial-gradient(circle at 30% 80%,#eee4ff 0,transparent 40%),
+    #f5f5f7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.art-circle {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: linear-gradient(140deg,#b9caff,#e4d6ff);
+  box-shadow: 30px 25px 70px rgba(120,130,190,.2);
+  animation: float 5s ease-in-out infinite;
+}
+
+.art-small {
+  position: absolute;
+  width: 75px;
+  height: 75px;
+  background: rgba(255,255,255,.75);
+  border-radius: 23px;
+  transform: rotate(25deg);
+  top: 25%;
+  left: 30%;
+}
+
+@keyframes float {
+  50% { transform: translateY(-16px) rotate(8deg); }
+}
+
+.section-label {
+  color: #999;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-size: clamp(30px,5vw,48px);
+  letter-spacing: -2px;
+  line-height: 1.4;
+  margin-bottom: 25px;
+}
+
+.section-desc {
+  color: #777;
+  font-size: 15px;
+  line-height: 2.1;
+  max-width: 650px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 55px;
+}
+
+.info-card {
+  background: var(--soft);
+  padding: 35px;
+  border-radius: 22px;
+  min-height: 180px;
+  transition: .3s;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+  background: #f0f0f4;
+}
+
+.card-number {
+  font-size: 11px;
+  color: #999;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.info-card h3 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.info-card p {
+  font-size: 13px;
+  color: #888;
+}
+
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin-top: 45px;
+}
+
+.interest-card {
+  border-radius: 20px;
+  padding: 28px;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.interest-card:nth-child(1) { background:#edf2ff; }
+.interest-card:nth-child(2) { background:#f2edff; }
+.interest-card:nth-child(3) { background:#eff6f1; }
+
+.interest-card .emoji { font-size: 30px; }
+.interest-card h3 { font-size: 18px; }
+.interest-card p { font-size: 12px; color: #777; }
+
+.quote-section {
+  max-width: none;
+  background: #f7f7f8;
+  text-align: center;
+  padding: 120px 24px;
+}
+
+.quote-section h2 {
+  max-width: 850px;
+  margin: auto;
+}
+
+.quote-section p {
+  color: #888;
+  font-size: 14px;
+  margin-top: 25px;
+}
+
+.future-box {
+  margin-top: 45px;
+  background: linear-gradient(130deg,#edf1ff,#f5f0ff);
+  border-radius: 28px;
+  padding: 60px 45px;
+}
+
+.future-box h3 {
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.future-box p {
+  font-size: 14px;
+  color: #777;
+  max-width: 580px;
+  line-height: 2;
+}
+
+footer {
+  padding: 45px 24px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .8s, transform .8s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:650px) {
+  .nav-links { gap: 12px; font-size: 10px; }
+  .nav-inner { padding: 14px 17px; }
+  .logo { font-size: 16px; }
+  section { padding: 90px 20px; }
+  .hero { min-height: 750px; }
+  h1 { letter-spacing: -3px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .interest-grid { grid-template-columns: 1fr; }
+  .hero-art { height: 220px; }
+  .future-box { padding: 38px 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#home">MY PAGE.</a>
+    <div class="nav-links">
+      <a href="#about">소개</a>
+      <a href="#interest">관심사</a>
+      <a href="#moments">생각</a>
+      <a href="#future">미래</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="eyebrow">WELCOME TO MY WORLD · 2026</div>
+  <h1>
+    조금 다르게 생각하고,<br>
+    <span class="gradient">나답게 살아가기.</span>
+  </h1>
+  <p class="hero-desc">
+    안녕하세요. 저를 소개합니다.<br>
+    호기심으로 세상을 바라보고,<br>
+    새로운 가능성을 찾아가는 사람입니다.
+  </p>
+
+  <div class="hero-art">
+    <div class="art-small"></div>
+    <div class="art-circle"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+  <div class="section-label">01 — ABOUT ME</div>
+  <h2>나는 어떤 사람일까?</h2>
+  <p class="section-desc">
+    정답이 정해져 있지 않은 세상에서 나만의 답을 찾아가는 중입니다.
+    좋아하는 것도, 잘하는 것도, 아직 발견하지 못한 가능성도 많습니다.
+    매일 조금씩 나를 알아가고 있습니다.
+  </p>
+
+  <div class="about-grid">
+    <div class="info-card">
+      <div class="card-number">01 / PERSONALITY</div>
+      <h3>나의 성격</h3>
+      <p>호기심 많고 자유롭게 생각하는 사람</p>
+    </div>
+    <div class="info-card">
+      <div class="card-number">02 / VALUES</div>
+      <h3>나의 가치관</h3>
+      <p>나만의 방식으로 성장하는 것</p>
+    </div>
+    <div class="info-card">
+      <div class="card-number">03 / STRENGTH</div>
+      <h3>나의 장점</h3>
+      <p>새로운 것을 배우고 시도하는 용기</p>
+    </div>
+    <div class="info-card">
+      <div class="card-number">04 / CHARACTER</div>
+      <h3>나를 표현하는 말</h3>
+      <p>창의적 · 긍정적 · 도전적</p>
+    </div>
+  </div>
+</section>
+
+<!-- INTEREST -->
+<section id="interest" class="reveal">
+  <div class="section-label">02 — MY INTERESTS</div>
+  <h2>내가 좋아하는 것들.</h2>
+  <p class="section-desc">
+    나를 특별하게 만드는 것은 거창한 성과가 아니라
+    평소에 관심을 갖고 좋아하는 작은 것들입니다.
+  </p>
+
+  <div class="interest-grid">
+    <div class="interest-card">
+      <div class="emoji">✦</div>
+      <div>
+        <h3>새로운 아이디어</h3>
+        <p>상상하고 만들고 발견하기</p>
+      </div>
+    </div>
+    <div class="interest-card">
+      <div class="emoji">◉</div>
+      <div>
+        <h3>나만의 취향</h3>
+        <p>음악, 사진, 디자인과 감성</p>
+      </div>
+    </div>
+    <div class="interest-card">
+      <div class="emoji">↗</div>
+      <div>
+        <h3>새로운 경험</h3>
+        <p>익숙한 곳을 벗어나 도전하기</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THOUGHTS -->
+<div class="quote-section reveal" id="moments">
+  <div class="section-label">03 — MY THOUGHTS</div>
+  <h2>
+    완벽한 사람이 되기보다<br>
+    <span class="gradient">계속 성장하는 사람이 되고 싶다.</span>
+  </h2>
+  <p>
+    내가 생각하는 나의 가장 큰 가능성은 아직 끝나지 않았다는 것.
+  </p>
+</div>
+
+<!-- FUTURE -->
+<section id="future" class="reveal">
+  <div class="section-label">04 — NEXT CHAPTER</div>
+  <h2>앞으로의 나에게.</h2>
+
+  <div class="future-box">
+    <h3>가능성에는 한계가 없으니까.</h3>
+    <p>
+      앞으로 어떤 사람이 될지는 아직 모르겠습니다.
+      하지만 다양한 경험을 통해 나만의 길을 만들어가고 싶습니다.
+      새로운 것에 도전하고, 실패에서도 배우고,
+      내가 좋아하는 일을 찾아가는 사람이 되겠습니다.
+      <br><br>
+      지금의 나도, 미래의 나도 응원합니다.
+    </p>
+  </div>
+</section>
+
+<footer>
+  MY PAGE. &nbsp; © 2026
+  <br><br>
+  MADE WITH MY OWN STORY.
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
